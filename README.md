@@ -2,6 +2,8 @@
 
 Hand off a report, dataset, or build with a record of every file. FileLedger makes a deterministic SHA-256 manifest on the sender's machine, then tells the recipient exactly which files are missing, extra, or modified. It runs offline with Python 3.11 or newer on macOS or Linux.
 
+[Compare two sample manifests in your browser](https://yhqt-code.github.io/hanziva-bundlediff/?example=1) to see how the digests expose a same-size edit.
+
 ## See a handoff in under a minute
 
 Run this from the checkout with Python 3.11 or newer. The demo needs no installation and works on a temporary copy of the bundled report.
