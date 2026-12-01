@@ -1,8 +1,14 @@
 # HANZIVA FileLedger
 
-Hand off a report, dataset, or build with a record of every file. FileLedger makes a deterministic SHA-256 manifest on the sender's machine, then tells the recipient exactly which files are missing, extra, or modified. It runs offline with Python 3.11 or newer on macOS or Linux.
+Hand off a report, dataset, or build with a record of every file. FileLedger makes a deterministic SHA-256 manifest on the sender's machine, then tells the recipient exactly which files are missing, extra, or modified. The CLI runs offline with Python 3.11 or newer on macOS or Linux.
 
 [Compare two sample manifests in your browser](https://yhqt-code.github.io/hanziva-bundlediff/?example=1) to see how the digests expose a same-size edit.
+
+## Use FileLedger in your browser
+
+Select one folder to create and download a FileLedger SHA-256 manifest. Add a trusted reference manifest to check the received folder. Try the built-in sample to see how the check reports a same-size edit. [Open the browser tool](https://yhqt-code.github.io/hanziva-bundlediff/folders/)
+
+The browser hashes only the files its picker exposes, locally on your device. Each folder supports up to 1,000 files, 32 MiB per file and 256 MiB total. Use the CLI to detect symlinks and special files.
 
 ## See a handoff in under a minute
 
