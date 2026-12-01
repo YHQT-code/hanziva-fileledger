@@ -1,6 +1,35 @@
 # HANZIVA FileLedger
 
-FileLedger builds and checks SHA-256 manifests for directory deliveries. Use it to verify a copied archive, an exported report bundle, or a batch of generated assets offline. The manifest lists file sizes and digests in path order. A check reports files that are missing, extra, or modified.
+Hand off a report, dataset, or build with a record of every file. FileLedger makes a deterministic SHA-256 manifest on the sender's machine, then tells the recipient exactly which files are missing, extra, or modified. It runs offline with Python 3.11 or newer on macOS or Linux.
+
+## See a handoff in under a minute
+
+Run this from the checkout with Python 3.11 or newer. The demo needs no installation and works on a temporary copy of the bundled report.
+
+```sh
+sh examples/verify-delivery.sh
+```
+
+The first check verifies the recipient's untouched copy. Then the demo renames a file and edits the CSV without changing its size. FileLedger reports the three differences.
+
+```text
+HANZIVA FileLedger · delivery walkthrough
+Sender: build a manifest for two files
+Recipient: check the received copy
+Verified 2 files.
+Recipient: check again after a rename and a same-size CSV edit
+{
+  "missing": [
+    "overview.txt"
+  ],
+  "extra": [
+    "received-note.txt"
+  ],
+  "modified": [
+    "reports/items.csv"
+  ]
+}
+```
 
 ## Install
 
@@ -14,30 +43,16 @@ python -m pip install .
 
 The installed tool uses only the Python standard library. It accepts both `fileledger` and `python -m hanziva_fileledger`.
 
-## Verify a sample delivery
+## Verify your own delivery
 
-Run these commands from the project directory. They create a manifest beside a temporary copy of the synthetic payload.
+Send the manifest alongside the directory. The recipient can verify a copy even after moving it to a different path.
 
 ```sh
-demo="$(mktemp -d)"
-cp -R examples/payload "$demo/payload"
-fileledger build "$demo/payload" -o "$demo/manifest.json"
-fileledger check "$demo/payload" "$demo/manifest.json"
-printf '\nP-003,2\n' >> "$demo/payload/reports/items.csv"
-fileledger check "$demo/payload" "$demo/manifest.json" --json
+fileledger build ./delivery -o ./delivery.manifest.json
+fileledger check ./received-delivery ./delivery.manifest.json --json
 ```
 
-The first check prints `Verified 2 files.` The second check prints the following JSON and exits with status 1.
-
-```json
-{
-  "missing": [],
-  "extra": [],
-  "modified": ["reports/items.csv"]
-}
-```
-
-For a delivery, build from the directory you plan to send. Keep the manifest outside that directory and send it alongside the files. Verify the received directory against the sender's manifest.
+Keep the manifest outside both copies. You can regenerate it after confirming an intentional change to the delivery.
 
 ## Command reference
 
