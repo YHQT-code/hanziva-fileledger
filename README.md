@@ -41,6 +41,17 @@ Recipient: check again after a rename and a same-size CSV edit
 
 ## Install
 
+### Homebrew
+
+```sh
+brew install yhqt-code/hanziva/fileledger
+fileledger --help
+```
+
+[HANZIVA Homebrew tap](https://github.com/YHQT-code/homebrew-hanziva)
+
+### Python
+
 Use Python 3.11 or newer on macOS or Linux from a checkout or an extracted source distribution.
 
 ```sh
